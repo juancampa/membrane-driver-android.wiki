@@ -1,17 +1,17 @@
 # Communication
 ## Sentinels
 
-Membrane will soon have the concept of Sentinels: programs that live outside Membrane (on your phone, for example) but are part of a Membrane program.
+Membrane will soon have the concept of Sentinels: programs that live outside Membrane (on your phone, for example) but are part of a Membrane program. Sentinels are external components to a Membrane program.
 
-When you run the sentinel program (on your phone, computer, external server), you have to "pair it" to its corresponding Membrane program, this establishes a two-way, encrypted communication channel. This channel can be used by the program to request data that it couldn't get otherwise (e.g. the battery level of your phone). Some example sentinels:
+When you run the sentinel (on your phone, computer, external server), you have to "pair it" to its corresponding Membrane program, this establishes a two-way, encrypted communication channel. This channel can be used, for example, to request data that a Membrane program couldn't get otherwise (e.g. the battery level of your phone). **Sentinels are needed to access data that doesn't have an API reachable over the internet**. Some example sentinels:
 
- - The Android app that runs on your phone. The Android driver will use its sentinel App to query data from the phone and also control it remotely if needed (same for other operating systems, such as iOS, Windows, Linux, MacOS, etc)
- - Smart light bulbs (such as Hue), normally have a LAN only API. These drivers will have a sentinel program running on a computer at home so that the Membrane program has access to the light bulbs
- - A "Browser" driver is a driver that can be used to access/control a Web browser. In this case the sentinel program could be a Chrome Extension.
+ - The Android driver will use a sentinel Android App to query data from the phone and control it remotely (same for other operating systems, such as iOS, Windows, Linux, MacOS, etc)
+ - Smart light bulbs (such as Phillips Hue), normally have a LAN-only API. The Hue driver will have a sentinel program (probably node.js) running on a computer at home so that the Membrane program can access the light bulbs
+ - A "Browser" driver that can access/control a Web browser (e.g. Chrome). In this case the sentinel program could be a Chrome Extension.
 
 ## Android
 
-There's no concept of Sentinels on Membrane yet, so we need a way to emulate this functionality with endpoints:
+There's no concept of Sentinels on Membrane yet, so for the Android App, we need a way to emulate this functionality with endpoints:
 
  1. `user`: sends a query to the driver for the battery level
  2. `driver`: sends a push-notification to the Android app. The notification includes the endpoint URL of the program
