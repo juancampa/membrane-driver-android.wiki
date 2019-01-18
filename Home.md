@@ -9,7 +9,7 @@ There's no concept of Sentinels (read below) on Membrane yet, so for the Android
  6. `app`: reads the data and sends it to the same endpoint
  7. `driver`: resolves the query using this data
 
-Once we've implemented Sentinels, there will be standard Android/iOS/node.js libraries and Membrane functions to standardize this communication and create a better request/response model
+Once we've implemented Sentinels, there will be standard Android/iOS/node.js libraries and Membrane functions to standardize this communication and create a promise-based request/response model
 
 ## Sentinels
 
